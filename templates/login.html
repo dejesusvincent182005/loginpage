@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Page title -->
+    <title>Login | Game Portal</title>
+
+    <style>
+        /* Global body styles */
+        body {
+            margin: 0;
+            padding: 0;
+            /* Background image for the login page */
+            background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+            background-size: cover; /* Cover the whole page */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            /* Flexbox to center the login box */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full viewport height */
+            backdrop-filter: brightness(0.4); /* Add a brightness filter for better contrast */
+        }
+
+        /* Styling for the login box */
+        .login-box {
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+            padding: 40px;
+            border-radius: 10px;
+            width: 350px; /* Fixed width for the login box */
+            box-shadow: 0 0 20px #00ffffaa; /* Neon glow shadow */
+        }
+
+        /* Header styling inside the login box */
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00ffff; /* Neon cyan text color */
+        }
+
+        /* Styling for the text input fields */
+        input[type="text"], input[type="password"] {
+            width: 100%; /* Full width */
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: #222; /* Dark background for inputs */
+            color: white; /* White text inside inputs */
+        }
+
+        /* Placeholder text styling */
+        input::placeholder {
+            color: #888; /* Lighter color for placeholders */
+        }
+
+        /* Button styling */
+        button {
+            width: 100%; /* Full width */
+            padding: 12px;
+            background-color: #00ffff; /* Cyan button background */
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #111; /* Dark text color for contrast */
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease; /* Smooth color transition */
+        }
+
+        /* Button hover effect */
+        button:hover {
+            background-color: #00cccc; /* Slightly darker cyan on hover */
+        }
+
+        /* Text section for switching to registration */
+        .switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* Link styling */
+        a {
+            color: #00ffff; /* Cyan text color for links */
+            text-decoration: none; /* Remove underline */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <!-- Login heading -->
+        <h2>Game Login</h2>
+        
+        <!-- Login form with POST method -->
+        <form method="POST">
+            <!-- Username input field -->
+            <input type="text" name="username" placeholder="Username" required autofocus>
+            
+            <!-- Password input field -->
+            <input type="password" name="password" placeholder="Password" required>
+            
+            <!-- Submit button -->
+            <button type="submit">Log In</button>
+        </form>
+
+        <!-- Switch text to registration page -->
+        <div class="switch">
+            Don't have an account? <a href="/register">Register here</a>
+        </div>
+    </div>
+</body>
+</html>

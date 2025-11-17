@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Anime Book Dashboard</title>
+  <style>
+    /* Define color variables for light mode */
+    :root {
+      --bg-color: #f0f2f5;
+      --text-color: #333;
+      --card-bg: white;
+      --header-bg: #1877f2;
+      --btn-bg: #1877f2;
+      --btn-hover: #165fda;
+    }
+
+    /* Define color variables for dark mode */
+    body.dark {
+      --bg-color: #18191a;
+      --text-color: #e4e6eb;
+      --card-bg: #242526;
+      --header-bg: #3a3b3c;
+      --btn-bg: #4a4b4d;
+      --btn-hover: #5c5d5f;
+    }
+
+    /* Base styles for the body */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color); /* Background color changes based on the mode */
+      color: var(--text-color); /* Text color changes based on the mode */
+    }
+
+    /* Header styling */
+    header {
+      background-color: var(--header-bg); /* Header background color */
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      position: relative; /* To position logout and dark mode buttons */
+    }
+
+    /* Logout button styling */
+    #logoutBtn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #ff4d4d; /* Red background */
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #logoutBtn:hover {
+      background-color: #cc0000; /* Darker red on hover */
+    }
+
+    /* Dark mode toggle button styling */
+    #toggleDark {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: #222;
+      color: white;
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Search bar styling */
+    #searchBar {
+      display: block;
+      margin: 20px auto;
+      padding: 10px;
+      width: 60%;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    /* Section container styling */
+    .section {
+      padding: 20px;
+    }
+
+    /* Section header styling */
+    .section h2 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    /* Grid styling for book cards */
+    .book-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    /* Book card styling */
+    .book-card {
+      background-color: var(--card-bg); /* Background color for the cards */
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow effect */
+      width: 150px;
+      text-align: center;
+      padding: 10px;
+      flex-shrink: 0;
+      transition: 0.3s; /* Smooth transition for hover effects */
+    }
+
+    /* Image styling for books */
+    .book-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover; /* Ensure image covers the entire space */
+      border-radius: 4px;
+    }
+
+    /* Book title styling */
+    .book-card h4 {
+      font-size: 14px;
+      margin: 10px 0 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis; /* Text truncation if title is too long */
+    }
+
+    /* Button styling inside book cards */
+    .book-card button {
+      padding: 6px 10px;
+      font-size: 13px;
+      background-color: var(--btn-bg); /* Background color for buttons */
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 4px 2px;
+    }
+
+    /* Button hover effect */
+    .book-card button:hover {
+      background-color: var(--btn-hover); /* Change color on hover */
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    📚 Anime Book Dashboard
+    <!-- Logout button -->
+    <button id="logoutBtn">Logout</button>
+    <!-- Dark mode toggle button -->
+    <button id="toggleDark">🌙 Dark Mode</button>
+  </header>
+
+  <!-- Search bar for searching books -->
+  <input type="text" id="searchBar" placeholder="Search books...">
+
+  <!-- Trending Books Section -->
+  <div class="section">
+    <h2>🔥 Trending Books</h2>
+    <div class="book-grid" id="bookGrid1">
+      <!-- Book cards for trending books -->
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/10521444-L.jpg"><h4>One Piece</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/8231254-L.jpg"><h4>Fullmetal Alchemist</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/10521546-L.jpg"><h4>Tokyo Ghoul</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/8231848-L.jpg"><h4>Naruto</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/10521253-L.jpg"><h4>Demon Slayer</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/10520212-L.jpg"><h4>Attack on Titan</h4><button>Read</button><button>Preview</button></div>
+    </div>
+  </div>
+
+  <!-- Classic Books Section -->
+  <div class="section">
+    <h2>📚 Classic Books</h2>
+    <div class="book-grid" id="bookGrid2">
+      <!-- Book cards for classic books -->
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/8231245-L.jpg"><h4>Bleach</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/8231283-L.jpg"><h4>Death Parade</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/8231300-L.jpg"><h4>Black Clover</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/8231400-L.jpg"><h4>Akira</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/8231452-L.jpg"><h4>Ghost in the Shell</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/8231521-L.jpg"><h4>Trigun</h4><button>Read</button><button>Preview</button></div>
+    </div>
+  </div>
+
+  <!-- Popular Manga Section -->
+  <div class="section">
+    <h2>🌟 Popular Manga</h2>
+    <div class="book-grid" id="bookGrid3">
+      <!-- Book cards for popular manga -->
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/10520220-L.jpg"><h4>My Hero Academia</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/10520240-L.jpg"><h4>Black Butler</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.openlibrary.org/b/id/10520250-L.jpg"><h4>Fairy Tail</h4><button>Read</button><button>Preview</button></div>
+      <div class="book-card"><img src="https://covers.open

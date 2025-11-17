@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Page title for registration page -->
+    <title>Register | Game Portal</title>
+    
+    <style>
+        /* Global body styles */
+        body {
+            margin: 0;
+            padding: 0;
+            /* Background image for the registration page */
+            background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+            background-size: cover; /* Cover the whole page */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            /* Flexbox for centering the registration box */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full viewport height */
+            backdrop-filter: brightness(0.4); /* Slight brightness filter for readability */
+        }
+
+        /* Styling for the registration box */
+        .register-box {
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+            padding: 40px;
+            border-radius: 10px;
+            width: 350px; /* Fixed width for the box */
+            box-shadow: 0 0 20px #00ff88aa; /* Neon green shadow effect */
+        }
+
+        /* Header inside the registration box */
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00ff88; /* Neon green color for the heading */
+        }
+
+        /* Styling for the text input fields */
+        input[type="text"], input[type="password"] {
+            width: 100%; /* Full width for inputs */
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: #222; /* Dark background for inputs */
+            color: white; /* White text inside inputs */
+        }
+
+        /* Placeholder text styling */
+        input::placeholder {
+            color: #888; /* Lighter color for placeholder text */
+        }
+
+        /* Button styling */
+        button {
+            width: 100%; /* Full width button */
+            padding: 12px;
+            background-color: #00ff88; /* Neon green button background */
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #111; /* Dark text for contrast */
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease; /* Smooth color transition on hover */
+        }
+
+        /* Hover effect for the button */
+        button:hover {
+            background-color: #00cc77; /* Slightly darker green on hover */
+        }
+
+        /* Switch section for login redirection */
+        .switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* Link styling */
+        a {
+            color: #00ff88; /* Neon green for the link */
+            text-decoration: none; /* No underline */
+        }
+    </style>
+</head>
+<body>
+    <div class="register-box">
+        <!-- Heading for registration form -->
+        <h2>Create Account</h2>
+        
+        <!-- Registration form -->
+        <form method="POST">
+            <!-- Username input field -->
+            <input type="text" name="username" placeholder="Username" required autofocus>
+            
+            <!-- Password input field -->
+            <input type="password" name="password" placeholder="Password" required>
+            
+            <!-- Submit button for registration -->
+            <button type="submit">Register</button>
+        </form>
+
+        <!-- Link to switch to the login page if the user already has an account -->
+        <div class="switch">
+            Already have an account? <a href="/login">Login here</a>
+        </div>
+    </div>
+</body>
+</html>
